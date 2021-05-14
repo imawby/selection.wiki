@@ -124,7 +124,7 @@ and to classes_def.xml, add
 
 `<struct name="simb::MCGeneratorInfo" ClassVersion="10"/>`
 
-as before, the versioning should sort itself out through build failures.
+as before, the versioning should sort itself out through build failures. Actually here I had to manually add in the checksum line to my classes_def.xml (i just copied and pasted what the error code told me had been added).
 
 
 
