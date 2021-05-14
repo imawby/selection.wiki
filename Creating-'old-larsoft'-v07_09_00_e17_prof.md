@@ -1,3 +1,5 @@
+This is an incredibly useful [resource](https://nusoft.fnal.gov/larsoft/doxsvn/html/TotallyCheatTracks_README.html) for understanding the `class_def.xml` and `classes.h` files
+
 First, create a local larsoft directory
 
 ```
