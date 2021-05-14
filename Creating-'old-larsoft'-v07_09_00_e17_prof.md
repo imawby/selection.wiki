@@ -1,10 +1,14 @@
 First, create a local larsoft directory
 
-kinit imawby@FNAL.GOV
-source /cvmfs/dune.opensciencegrid.org/products/dune/setup_dune.sh
-setup larsoft v07_09_00 -q e17:prof
-mrb newDev
-source localProducts_larsoft_v07_09_00_e17_prof/setup
+`kinit imawby@FNAL.GOV`
+
+`source /cvmfs/dune.opensciencegrid.org/products/dune/setup_dune.sh`
+
+`setup larsoft v07_09_00 -q e17:prof`
+
+`mrb newDev`
+
+`source localProducts_larsoft_v07_09_00_e17_prof/setup`
 
 # dunetpc 
 
