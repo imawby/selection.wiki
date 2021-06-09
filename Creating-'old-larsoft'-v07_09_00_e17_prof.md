@@ -58,7 +58,7 @@ and then move to the build directory and do
 
 ```
 mrbsetenv
-mrb i --ninja *go watch your favourite netflix show*
+mrb i --generator ninja *go watch your favourite netflix show*
 ```
 you may hit a version error with cmake so do
 
