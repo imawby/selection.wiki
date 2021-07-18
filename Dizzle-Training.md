@@ -16,3 +16,5 @@ MakeTrainingTrees("TREE NAME")
 
 Edit TMVAClassification.C line 251 (ish) with tree name
 root -l TMVAClassification.C
+
+TMVA::TMVAGui(“TMVA.root”)
