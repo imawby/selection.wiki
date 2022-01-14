@@ -2,7 +2,7 @@ Hey Andy!! Hopefully this makes sense but if not, let me know...
 
 # Reco Files
 
-I'm not sure it's vital but maybe at this point you want to make sure you're using my dunetpc branch <ISOBEL PUT BRANCH HERE>. I think I had to mrb g lots of modules and put them all back to the same LARSOFT_SUITE tag but hopefully you won't run into that problem - let me know if you do and i'll give you the long list of modules I have local copies of. You'll need some nu and both flavour swap reconstructed root files with the algorithm configurations that you're interested in. You may already have some but pandizzle/pandrizzle relies on some products being in the root files which you may not have. I have attached the fcl to do the reconstruction and the xmls to submit the jobs for the three flavours. I usually run on 500 files of each file type.
+I'm not sure it's vital but maybe at this point you want to make sure you're using my dunetpc branch https://github.com/imawby/dunetpc/tree/feature/imawby_FDSelections. I think I had to mrb g lots of modules and put them all back to the same LARSOFT_SUITE tag but hopefully you won't run into that problem - let me know if you do and i'll give you the long list of modules I have local copies of <ISOBEL PUT THESE HERE ANYWAY>. You'll need some nu and both flavour swap reconstructed root files with the algorithm configurations that you're interested in. You may already have some but pandizzle/pandrizzle relies on some products being in the root files which you may not have. I have attached the fcl to do the reconstruction and the xmls to submit the jobs for the three flavours. I usually run on 500 files of each file type.
 
 # Training
 
