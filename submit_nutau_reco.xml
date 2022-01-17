@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!DOCTYPE project [
+<!ENTITY file_type "montecarlo">
+<!ENTITY run_type "physics">
+<!ENTITY release "v09_22_03">
+<!ENTITY qualifiers "e19:prof">
+<!ENTITY name "CCNuSel_reco">
+<!ENTITY path "/pnfs/dune/persistent/users/imawby/nutau_reco/hybridGammaRemoval_v1">
+]>
+<project name="&name;">
+
+<!-- Group -->
+<group>dune</group>
+
+<!-- Project size -->
+<!--numevents>10000000</numevents-->
+<numevents>100</numevents>
+
+<script>/dune/app/users/imawby/selection/jobSubmission/condor.sh</script>
+
+<!-- Operating System -->
+<os>SL7</os>
+
+<!-- Batch resources -->
+<resource>DEDICATED,OPPORTUNISTIC,OFFSITE</resource>
+
+<!-- Larsoft information -->
+<larsoft>
+  <tag>&release;</tag>
+  <qual>e19:prof</qual>
+  <local>/pnfs/dune/resilient/users/imawby/selectionLarsoft.tar</local>
+</larsoft>
+
+<!-- Project stages -->
+<stage name="reco">
+  <schema>root</schema>
+  <inputdef>imawby_prodgenie_nutau_dune10kt_1x2x6_mcc11_lbl_reco_20210513152613_limit_500</inputdef>
+  <initsource>/dune/app/users/imawby/selection/jobSubmission/setup.sh</initsource>
+  <disk>10GB</disk>
+  <jobsub>-l '+FERMIHTC_GraceLifetime=43200' -l '+FERMIHTC_AutoRelease=True' --memory=2500 --expected-lifetime=20h</jobsub>
+  <fcl>/dune/app/users/imawby/selection/fcl/MCC11/nu/hybridGammaRemoval_v1/selectionreco_showerRefinementTools.fcl</fcl>
+  <outdir>&path;/&name;_reco</outdir>
+  <workdir>&path;/&name;_work_reco</workdir>
+  <numjobs>500</numjobs>
+  <maxfilesperjob>1</maxfilesperjob>
+</stage>
+
+<!-- file type -->
+<filetype>&file_type;</filetype>
+
+<!-- run type -->
+<runtype>&run_type;</runtype>
+
+</project>
