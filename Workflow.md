@@ -35,16 +35,17 @@ root -l
 
 # Tuning the Nue Selection
 
-Great so now we have our filled 'event characterised tree' we can perform the selection. First we need to find the best cuts on the pandizzle and pandrizzle scores. The pandrizzle cut optimisation is performed wrt to delta CP sensitivity. I've tried to optimise the coverage of values about Nsigma. The N is something you have to give it - I usually start at 5.5sigma and iterate (you'll see what I mean). 
-
-The macro I used to do this is /dune/app/users/imawby/selection/macros/TuneSelectionDeltaCP.C. Take a look if you like - I'm slightly proud of it. In fact at this point the macros start depending on each other so it might be worth copying over the whole macro directory. So, important things to change in this script. First if you're looking at both FHC and RHC you'll have to change 'IS_NEUTRINO = true' to the appropriate thing. Then 'const float SIGMA = 6.30;' is the Nsigma I was talking about beforehand so change that to whatever your heart desires. Then there are the lines 'double pandizzleMin = 0.65, pandizzleMax = 0.85;' and 'double pandrizzleMin = 0.55, pandrizzleMax = 0.65;'. These are the limits for the pandizzle/pandrizzle cut. I usually start at [-1,1] and then narrow down the range. 'How do you do that!? I hear you cry' well.. The TuneSelectionDeltaCP.C creates an output root file called DeltaCPSelectionMetric.root that contains within it a graph showing the coverage over your NSigma for each cut. I narrow down the range using this graph and tune the NSigma based on the coverage on the previously ran NSigma. 
+Great so now we have our filled 'event characterised tree' we can perform the selection. First we need to find the best cuts on the pandizzle and pandrizzle scores. The pandrizzle cut optimisation is performed wrt to delta CP sensitivity. I've tried to optimise the coverage of values about the right-hand-side peak of the McDonald's plot. The macro to do this is /dune/app/users/imawby/selection/macros, but it depends on other macros, so copy over the whole directory. So, important things to change in this script. First if you're looking at both FHC and RHC you'll have to change 'IS_NEUTRINO = true' to the appropriate thing. Then there are the lines 'double pandizzleMin = 0.65, pandizzleMax = 0.85;' and 'double pandrizzleMin = 0.55, pandrizzleMax = 0.65;'. These are the limits for the pandizzle/pandrizzle cut. I usually start at [-1,1] and then narrow down the range. 'How do you do that!? I hear you cry' well.. The TuneSelectionDeltaCP.C creates an output root file called DeltaCPSelectionMetric.root that contains within it a graph from which you can determine how to adjust the range if you want finer resolution on the cut. 
 
 Running the macro requires using an oscillation calculator that lives in Dom's space. To run do.. 
 
+```
+root -l 
 gSystem->AddLinkedLibs("/dune/app/users/dbrailsf/prob3++/Prob3++.20121225/libThreeProb_2.10.a")
 gSystem->AddIncludePath("-I/dune/app/users/dbrailsf/prob3++/Prob3++.20121225")
 .L /dune/app/users/dbrailsf/oscillation/nu_mu/cutsel/tunings/getOscWeights/getProb3ppWeights.C++
-.x TuneSelectionDeltaCP.C("PATH_TO_YOUR_POT_FILE")
+.x TuneSelectionDeltaCP.C("/path/to/file/with/POT/weights/added.root") 
+```
 
 So when you're happy with that you've optimised your cut values then you can pat yourself on the back and optimise the numu selection.
 
