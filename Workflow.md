@@ -69,7 +69,7 @@ gSystem->AddIncludePath("-I/dune/app/users/dbrailsf/prob3++/Prob3++.20121225")
 .L /dune/app/users/dbrailsf/oscillation/nu_mu/cutsel/tunings/getOscWeights/getProb3ppWeights.C++
 .x TuneNumuSelection.C("PATH_TO_YOUR_POT_FILE") 
 
-Once you're happy with the found pandizzle cut (it's usually around 0.32) then update the block of cuts in Selection.C and save.
+Once you're happy with the found pandizzle cut (it's usually around 0.32) then update the block of cuts in Selection.h and save.
 
 # Getting the DeltaCP sensitivity plot
 
