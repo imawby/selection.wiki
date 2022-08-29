@@ -150,5 +150,33 @@ and to `classes_def.xml`, add
 </struct>
 ```
 
+# nusystematics
+
+JUST KIDDING
+
+```
+mrb g nusystematics
+git checkout remotes/origin/TDRSensProd
+```
+
+To match some annoying version clash, open `ups/product_deps` and change `nutools v2_24_07` to `nutools v2_24_05` 
+
+# systematicstools
+
+We now need to also have a local version of `systematicstools` so...
+
+```
+mrb g systematicstools
+git checkout remotes/origin/TDRSensProd
+```
+
+Okay, now before you rebuild it is going to go wrong. I think it is because the CMakeLists.txt points to a library that is no longer defined. I fixed this bu just deleting the library from the CMakeLists.txt. Specifically, you want to delete `SYSTOOLS` in 
+
+```
+# nusystematics
+cet_find_library(  
+```
+
+
 
 
